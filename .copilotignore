@@ -1,0 +1,55 @@
+# ── Build output ──────────────────────────────────────────────────────────────
+# KSP generates thousands of stub files. This is the single most impactful rule.
+**/build/generated/ksp/**
+app/build/
+build/
+# One line per extra module — add yours:
+# feature_payments/build/
+# feature_auth/build/
+
+# ── Bundled data assets ───────────────────────────────────────────────────────
+# Any project with a local JSON dataset bundled in assets hits this hard.
+# Uncomment and adjust the path(s) that match your project:
+# app/src/main/assets/<your-data>/**
+# app/src/main/res/raw/<your-data>/**
+
+# ── Static non-code files ─────────────────────────────────────────────────────
+# app/src/main/assets/legal/
+# app/src/main/assets/html/
+
+# ── Binary & media ────────────────────────────────────────────────────────────
+**/*.mp3
+**/*.mp4
+**/*.wav
+**/*.jpg
+**/*.jpeg
+**/*.png
+**/*.webp
+**/*.gif
+
+# ── Locale translation strings ────────────────────────────────────────────────
+# Each locale adds ~300–400 lines of XML at startup. Copilot can still read
+# them on-demand when you ask it to — this only blocks the passive scan.
+# Uncomment the locales your project supports:
+# app/src/main/res/values-ar/
+# app/src/main/res/values-de/
+# app/src/main/res/values-el/
+# app/src/main/res/values-es/
+# app/src/main/res/values-fr/
+# app/src/main/res/values-it/
+# app/src/main/res/values-ja/
+# app/src/main/res/values-ko/
+# app/src/main/res/values-pt-rBR/
+# app/src/main/res/values-ru/
+# app/src/main/res/values-zh-rCN/
+
+# ── Heavy reference docs ──────────────────────────────────────────────────────
+# Available on-demand via links in AGENTS.md / copilot-instructions.md
+docs/guides/
+docs/history/
+
+# ── Project scripts ───────────────────────────────────────────────────────────
+# Copilot calls these via terminal when fetch rules say to.
+# Excluding avoids them being read passively on unrelated tasks.
+scripts/
+

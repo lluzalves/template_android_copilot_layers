@@ -122,7 +122,7 @@ Assume all generated implementations exist at runtime. Do not attempt to write t
 <!-- - IF working on [feature] → read `docs/guides/<guide>.md` BEFORE generating code. -->
 <!-- - IF working on bundled data assets → do NOT read files directly; run `python3 scripts/query_<data>.py --<param> "<value>"` instead. -->
 <!-- - IF task involves bulk data updates → run `python3 scripts/<task>.py report` first, then `apply`. -->
-<!-- - IF asked about previous decisions or implementation history → read `docs/history/CHANGELOG.md` first, then fetch the relevant phase file. -->
+- IF asked about previous decisions or implementation history → read `docs/history/CHANGELOG.md` first, then fetch the relevant phase file.
 
 ## Key Reference Files
 

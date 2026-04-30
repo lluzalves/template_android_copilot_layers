@@ -38,6 +38,13 @@ After completing any feature, bug fix, or adjustment, you MUST:
 All versions in `gradle/libs.versions.toml`. Always use `libs.*` alias in `build.gradle.kts`.
 
 ## Non-negotiable rules
+<!-- Each rule should map to a real architectural violation you've seen or want to prevent.
+     Aim for 8–10 max — more than that and the model treats the list as background noise.
+     Examples of failure modes each rule prevents:
+       Rule "No NavController in composables" → Copilot will pass it directly unless you forbid it.
+       Rule "Entity != Domain model"          → Copilot will use the Room entity as a return type unless you draw the boundary.
+       Rule "compileSdk uses release(...)"    → Copilot will "simplify" it to an integer if it doesn't know why it looks that way.
+-->
 1. No hardcoded strings — every UI text in `res/values/strings.xml`; use `stringResource(R.string.*)`.
 2. No NavController in composables — navigation via callbacks only.
 3. <!-- Add your DI annotation rule, e.g. @HiltViewModel / @KoinViewModel -->
@@ -46,7 +53,11 @@ All versions in `gradle/libs.versions.toml`. Always use `libs.*` alias in `build
 6. Apply `navigationBarsPadding()` + `statusBarsPadding()` on every screen root.
 <!-- Add project-specific rules here — aim for 8–10 max -->
 
-## UiState pattern
+## Canonical patterns
+<!-- Show, don't just tell. The model replicates examples far more reliably than abstract descriptions.
+     This UiState + ViewModel block eliminates entire categories of variation:
+     no LiveData, no remember() for ViewModel state, no missing loading/error states, correct DI injection.
+     Add more patterns for: navigation callbacks, DAO query shapes, error handling chains. -->
 ```kotlin
 data class XUiState(val isLoading: Boolean = true, val error: String? = null)
 
@@ -66,6 +77,10 @@ fun XScreen(viewModel: XViewModel = /* DI injection */) {
     }
 }
 ```
+<!-- Add other canonical patterns here, e.g.:
+@Composable
+fun XScreen(onNavigateBack: () -> Unit, onNavigateTo: (Destination) -> Unit) { ... }
+-->
 
 ## Key files
 - Navigation wiring: `<!-- path/to/Navigation.kt -->`
